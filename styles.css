@@ -473,3 +473,17 @@ a { color: inherit; }
   .svc-grid { grid-template-columns: 1fr; }
   .svc-facials, .svc-advanced, .svc-lash, .svc-wax, .svc-addons { grid-column: auto; grid-row: auto; }
 }
+
+/* ---------- logo ---------- */
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.logo-mark { width: 42px; height: 42px; filter: drop-shadow(0 2px 3px rgba(60,10,20,.25)); }
+.badge-sticker {
+  position: absolute; top: -40px; right: -30px; width: 140px; height: 140px;
+  filter: drop-shadow(0 8px 12px rgba(60,10,20,.35));
+  animation: spin-slow 40s linear infinite;
+}
+@keyframes spin-slow { to { rotate: 360deg; } }
+@media (max-width: 900px) {
+  .logo-mark { width: 34px; height: 34px; }
+  .badge-sticker { width: 96px; height: 96px; top: -30px; right: -8px; }
+}
