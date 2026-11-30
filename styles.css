@@ -480,9 +480,9 @@ a { color: inherit; }
 .badge-sticker {
   position: absolute; top: -40px; right: -30px; width: 140px; height: 140px;
   filter: drop-shadow(0 8px 12px rgba(60,10,20,.35));
-  animation: spin-slow 40s linear infinite;
+  animation: sway 6s ease-in-out infinite;
 }
-@keyframes spin-slow { to { rotate: 360deg; } }
+@keyframes sway { 0%,100% { rotate: -8deg; } 50% { rotate: 8deg; } }
 @media (max-width: 900px) {
   .logo-mark { width: 34px; height: 34px; }
   .badge-sticker { width: 96px; height: 96px; top: -30px; right: -8px; }
