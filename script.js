@@ -61,7 +61,7 @@ document.querySelector('.hero').addEventListener('pointermove', (e) => {
 
 // Waitlist form: opens the visitor's email app with the note filled in.
 // Replace CONTACT_EMAIL with Lorelai's real address (or swap in Formspree / Netlify Forms).
-const CONTACT_EMAIL = 'hello@example.com';
+const CONTACT_EMAIL = 'Krajelor@icloud.com';
 document.getElementById('waitlist').addEventListener('submit', (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
