@@ -70,3 +70,26 @@ document.getElementById('waitlist').addEventListener('submit', (e) => {
   window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   e.target.querySelector('.form-msg').textContent = 'thank you! your note is on its way ♡';
 });
+
+// Cursor parallax: papers lean toward the mouse, each by its own depth (--d).
+// Values ease toward the target so motion stays soft.
+if (!reduce) {
+  document.querySelectorAll('.folder, .leopard-panel').forEach((box) => {
+    let tx = 0, ty = 0, x = 0, y = 0, raf = null;
+    const tick = () => {
+      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+      box.style.setProperty('--mx', x.toFixed(3));
+      box.style.setProperty('--my', y.toFixed(3));
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.002 ? requestAnimationFrame(tick) : null;
+    };
+    const start = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    box.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = box.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      start();
+    });
+    box.addEventListener('pointerleave', () => { tx = 0; ty = 0; start(); });
+  });
+}

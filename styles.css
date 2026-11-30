@@ -400,3 +400,38 @@ a { color: inherit; }
   .reveal { opacity: 1; translate: 0 0; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- idle motion: papers drift on their own + follow the cursor ---------- */
+@keyframes drift {
+  0%, 100% {
+    translate: calc(var(--mx, 0) * var(--d, 10px)) calc(var(--my, 0) * var(--d, 10px));
+    rotate: 0deg;
+  }
+  30% {
+    translate: calc(var(--mx, 0) * var(--d, 10px) + var(--a, 6px)) calc(var(--my, 0) * var(--d, 10px) - var(--a, 6px) * 1.3);
+    rotate: var(--w, 1.2deg);
+  }
+  65% {
+    translate: calc(var(--mx, 0) * var(--d, 10px) - var(--a, 6px) * .8) calc(var(--my, 0) * var(--d, 10px) + var(--a, 6px) * .6);
+    rotate: calc(var(--w, 1.2deg) * -1);
+  }
+}
+.drag, .flower, .bow, .mini { animation: drift var(--dur, 7s) ease-in-out var(--delay, 0s) infinite; }
+.drag.dragging { animation-play-state: paused; }
+
+.p-left    { --dur: 8s;   --delay: -1s;   --d: 18px; --a: 7px; --w: 1.6deg; }
+.note-blue { --dur: 6.5s; --delay: -3s;   --d: 10px; --a: 5px; --w: -1.4deg; }
+.intake    { --dur: 9s;   --delay: -2s;   --d: 6px;  --a: 4px; --w: .7deg; }
+.p-right   { --dur: 7.5s; --delay: -4.5s; --d: 24px; --a: 8px; --w: -1.8deg; }
+.ticket    { --dur: 6s;   --delay: -.5s;  --d: 28px; --a: 6px; --w: 2.4deg; }
+.flower    { --dur: 5.5s; --delay: -2s;   --d: 34px; --a: 5px; --w: 12deg; }
+.bow.b1    { --dur: 6s;   --delay: -1s;   --d: 30px; --a: 4px; --w: 8deg; }
+.bow.b2    { --dur: 5s;   --delay: -3s;   --d: 0px;  --a: 4px; --w: 10deg; }
+
+.mini      { --dur: 6s; --d: 26px; --a: 7px; --w: 4deg; }
+.m2 { --dur: 7s; --delay: -2s; --d: 34px; } .m3 { --dur: 5.5s; --delay: -4s; --d: 18px; }
+.m4 { --dur: 8s; --delay: -1s; --d: 30px; } .m5 { --dur: 6.5s; --delay: -3s; --d: 22px; }
+
+@media (max-width: 900px) {
+  .drag { --a: 4px; }
+}
