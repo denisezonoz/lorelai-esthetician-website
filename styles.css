@@ -475,15 +475,6 @@ a { color: inherit; }
 }
 
 /* ---------- logo ---------- */
-.logo { display: inline-flex; align-items: center; gap: 10px; }
-.logo-mark { width: 42px; height: 42px; filter: drop-shadow(0 2px 3px rgba(60,10,20,.25)); }
-.badge-sticker {
-  position: absolute; top: -40px; right: -30px; width: 140px; height: 140px;
-  filter: drop-shadow(0 8px 12px rgba(60,10,20,.35));
-  animation: sway 6s ease-in-out infinite;
-}
-@keyframes sway { 0%,100% { rotate: -8deg; } 50% { rotate: 8deg; } }
-@media (max-width: 900px) {
-  .logo-mark { width: 34px; height: 34px; }
-  .badge-sticker { width: 96px; height: 96px; top: -30px; right: -8px; }
-}
+.logo { display: inline-flex; align-items: center; }
+.logo-mark { height: 64px; width: auto; }
+@media (max-width: 900px) { .logo-mark { height: 50px; } }
